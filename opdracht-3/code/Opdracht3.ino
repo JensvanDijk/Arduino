@@ -1,21 +1,27 @@
 const int ledPin = 11;
 const int buttonPin = 2;
-int teller = 0;
-bool vorigeKnopStatus = HIGH; // HIGH = niet ingedrukt (met INPUT_PULLUP)
+int teller = 0; // teller om bij te houden
+bool vorigeStatus = HIGH; // vorige status van knop HIGH is niet ingedrukt met pullup button
 
 void setup() {
+  	// led pin als uitgang instellen
     pinMode(ledPin, OUTPUT);
-    pinMode(buttonPin, INPUT_PULLUP); // ingebouwde pull-up weerstand
+  	// knop pin als ingang met ingebouwde pullup
+    pinMode(buttonPin, INPUT_PULLUP);
 }
 
 void loop() {
-    bool huidigeKnopStatus = digitalRead(buttonPin);
+  	// lees de huidige status van knop
+    bool huidigeStatus = digitalRead(buttonPin);
 
-    // Detecteer alleen de overgang van HIGH naar LOW (knop ingedrukt)
-    if (huidigeKnopStatus == LOW && vorigeKnopStatus == HIGH) {
-        delay(50); // contactdender
+  	// detecteer overgang van high naar low
+    if (huidigeStatus == LOW && vorigeStatus == HIGH) {
+      	// wacht 50 ms om trillingen te voorkomen
+        delay(50);
+      	// verhoog de teller met 1
         teller++;
 
+      	// is de teller deelbaar door 2? Led uit-
         if (teller % 2 == 0) {
             digitalWrite(ledPin, LOW);
         } else {
@@ -23,5 +29,6 @@ void loop() {
         }
     }
 
-    vorigeKnopStatus = huidigeKnopStatus;
+  	// sla knopstatus op
+    vorigeStatus = huidigeStatus;
 }
