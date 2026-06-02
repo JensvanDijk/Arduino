@@ -7,6 +7,7 @@ Een servomotor wordt aangestuurd met 2 drukknoppen. Knop 1 laat de servo heen en
 - Arduino
 - 1x servomotor
 - 2x drukknop
+- 2x 10k ohm weerstand
 - Breadboard + jumper wires
 
 ## Hoe werkt het?
